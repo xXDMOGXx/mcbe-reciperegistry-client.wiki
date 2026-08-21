@@ -19,4 +19,5 @@ The host is a shared recipe catalog. It does not craft items or open screens. Yo
 
 - npm: [`@mcbe-reciperegistry/client`](https://www.npmjs.com/package/@mcbe-reciperegistry/client)
 - Releases (includes drop-in `recipe-registry-client.js`): [GitHub Releases](https://github.com/xXDMOGXx/mcbe-reciperegistry-client/releases)
-- Host pack: enable **Recipe Registry** on the world (see [Host pack](Host-Pack))
+- Messaging: [`mcbe-ipc`](https://github.com/OmniacDev/MCBE-IPC)
+- Host pack: [CurseForge — Recipe Registry](https://www.curseforge.com/minecraft-bedrock/addons/recipe-registry) (see [Host pack](Host-Pack))

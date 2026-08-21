@@ -1,8 +1,8 @@
 # Quick start
 
 1. Install the [host pack](Host-Pack) and enable it on the world.
-2. [Install this client](Installation) and `mcbe-ipc`.
-3. Create a client, wait for the host, then ask:
+2. [Install this client](Installation) and [`mcbe-ipc`](https://github.com/OmniacDev/MCBE-IPC).
+3. Use the sample below — it waits for the host, then asks the catalog:
 
 ```ts
 import { createBedrockClient } from "@mcbe-reciperegistry/client/bedrock";
@@ -33,7 +33,7 @@ const ids = await registry.match({
 
 - Always call `waitReady()` before other methods (or handle `undefined` / empty failures).
 - A **station** is a **block id** (`minecraft:furnace`, `minecraft:crafting_table`, `mymod:crusher`).
-- Vanilla recipes are already in the host. You only register your own.
+- Vanilla recipes are already in the host. You only register your own — `register` takes an **array** of recipes in one call.
 - If the host is down, fail closed. Do not guess outputs.
 
 Next: [API reference](API-Reference) · [Asking the catalog](Asking-the-Catalog)

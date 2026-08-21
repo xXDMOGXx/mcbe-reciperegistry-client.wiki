@@ -43,6 +43,6 @@ In your behavior pack `manifest.json`, depend on the host pack UUID:
 
 `33303c67-a05d-4964-b2c3-ba7c42d8d3b6`
 
-Match the host’s version to the release the player installed (for host `0.2.0` that is `[0, 2, 0]`).
+Match the host’s version to the release the player installed (for host `0.2.1` that is `[0, 2, 1]`).
 
-Bedrock will not download the host for you. The player imports it once.
+Bedrock will not download the host for you. The player imports it once from [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/recipe-registry).
