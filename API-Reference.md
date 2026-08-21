@@ -1,6 +1,6 @@
 # API reference
 
-Create a client with `createBedrockClient(timeoutTicks?)` from `@mcbe-reciperegistry/client/bedrock` (or from drop-in `./client.js`).
+Create a client with `createBedrockClient(timeoutTicks?)` from `@mcbe-reciperegistry/client/bedrock` (or from drop-in `./recipe-registry-client.js`).
 
 Default timeout is **5 ticks** if you omit the argument. Timeouts return “unavailable” values — never invented crafts.
 

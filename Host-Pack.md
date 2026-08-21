@@ -15,7 +15,4 @@ The **Recipe Registry** behavior pack is the shared catalog. This client only ta
 - One host per world. Do not ship a second copy of the host scripts inside your addon.
 - Players must import the host themselves; Bedrock does not auto-download UUID dependencies.
 - Schema **2** is current. Prefer this client over hand-rolled JSON.
-
-## Debug (optional)
-
-With the host enabled, chat `/scriptevent` text dumps still work for humans (content log). Ship addons should use this client, not parse content-log text.
+- Host Releases attach drop-in `recipe-registry-client.js` (place Omniac’s module beside it as `mcbe-ipc.js`).

@@ -19,9 +19,9 @@ No recipe matched. Check `station` spelling, ingredient ids, and that you sent `
 
 Something still sends old JSON RPC (`v: 1` on `reciperegistry:match`, etc.). Switch that pack to this client. The warn fires once per pack per session; the host still answers during the deprecation window.
 
-## Drop-in `client.js` fails to load IPC
+## Drop-in `recipe-registry-client.js` fails to load IPC
 
-`mcbe-ipc.js` must sit next to `client.js` with that exact name. Install Omniac’s build; do not omit it.
+`mcbe-ipc.js` must sit next to `recipe-registry-client.js` with that exact name. Install Omniac’s build; do not omit it.
 
 ## Two catalogs / weird results
 

@@ -23,19 +23,19 @@ import { createBedrockClient } from "@mcbe-reciperegistry/client/bedrock";
 
 Your bundler must ship both this package and `mcbe-ipc` into the pack’s script. Bedrock does not read `node_modules` at runtime.
 
-## Option B — drop-in `client.js`
+## Option B — drop-in `recipe-registry-client.js`
 
 If you copy scripts by hand:
 
-1. Download `client.js` from this repo’s [Releases](https://github.com/xXDMOGXx/mcbe-reciperegistry-client/releases).
+1. Download `recipe-registry-client.js` from this repo’s [Releases](https://github.com/xXDMOGXx/mcbe-reciperegistry-client/releases).
 2. Put Omniac’s IPC build next to it as **`mcbe-ipc.js`** (see their install notes / rename their `dist/ipc.js`).
 3. Import from your entry script:
 
 ```ts
-import { createBedrockClient } from "./client.js";
+import { createBedrockClient } from "./recipe-registry-client.js";
 ```
 
-`client.js` does **not** include Omniac’s code. Each pack needs its own `mcbe-ipc.js`.
+`recipe-registry-client.js` does **not** include Omniac’s code. Each pack needs its own `mcbe-ipc.js`.
 
 ## Manifest dependency
 
