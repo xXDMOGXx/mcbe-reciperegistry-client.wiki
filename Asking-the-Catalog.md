@@ -65,3 +65,43 @@ await registry.result({
 Empty catalog hits: `[]` (or omitted fields on the wire). That is not an error.
 
 Host missing / timeout: `undefined` for `match` / `result` / `get`.
+
+## Browse (`list`)
+
+Compact rows: `{ id, stations, type?, leftover? }` — **no outputs**. Filters **AND** when you set more than one. Timeout → `[]` (not `undefined`).
+
+By station:
+
+```ts
+const furnaceRecipes = await registry.list({
+  station: "minecraft:furnace",
+});
+// e.g. [{ id: "minecraft:furnace_beef", type: "smelt", stations: ["minecraft:furnace"] }, …]
+```
+
+What crafts this item (primary outputs):
+
+```ts
+const stickRecipes = await registry.list({
+  output: "minecraft:stick",
+});
+```
+
+Leftover bucket (cake, etc.):
+
+```ts
+const bucketLeftover = await registry.list({
+  leftover: "minecraft:bucket",
+});
+```
+
+Station **and** output:
+
+```ts
+const tableSticks = await registry.list({
+  station: "minecraft:crafting_table",
+  output: "minecraft:stick",
+});
+```
+
+No filters → every stored recipe (can be huge). Prefer a filter when you can.

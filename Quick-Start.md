@@ -27,6 +27,11 @@ const ids = await registry.match({
   key: { A: "minecraft:oak_planks" },
 });
 // e.g. ["minecraft:stick"]
+
+const stickRecipes = await registry.list({
+  output: "minecraft:stick",
+});
+// e.g. [{ id: "minecraft:stick", type: "shaped", stations: ["minecraft:crafting_table"] }, …]
 ```
 
 ## Rules of thumb

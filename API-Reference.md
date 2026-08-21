@@ -57,7 +57,19 @@ Full stored recipe by id. `undefined` if missing or timed out.
 
 ## `list(filter?): Promise<ListEntry[]>`
 
-Compact rows (`id`, `stations`, optional `type` / `leftover`). Filter by `station`, `output`, and/or `leftover` item ids. Timeout → `[]`.
+Compact rows (`id`, `stations`, optional `type` / `leftover`). Filter by `station`, `output`, and/or `leftover` item ids (AND when combined). Timeout → `[]`.
+
+```ts
+await registry.list({ station: "minecraft:furnace" });
+await registry.list({ output: "minecraft:stick" });
+await registry.list({ leftover: "minecraft:bucket" });
+await registry.list({
+  station: "minecraft:crafting_table",
+  output: "minecraft:stick",
+});
+```
+
+No filter lists the whole catalog (can be large). See [Asking the catalog](Asking-the-Catalog#browse-list).
 
 ---
 
