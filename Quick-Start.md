@@ -1,19 +1,28 @@
 # Quick start
 
-1. Install the [host pack](Host-Pack) and enable it on the world.
+1. Install the [host pack](Host-Pack) (schema 3) and enable it on the world.
 2. [Install this client](Installation) and [`mcbe-ipc`](https://github.com/OmniacDev/MCBE-IPC).
-3. Use the sample below — it waits for the host, then asks the catalog:
+3. Wait for the host, register your recipes if any, then ask the catalog:
 
 ```ts
 import { createBedrockClient } from "@mcbe-reciperegistry/client/bedrock";
 
-const registry = createBedrockClient(5); // timeout in ticks (~5 × 50ms)
+const registry = createBedrockClient(5); // timeout in ticks
 
 const ok = await registry.waitReady();
 if (!ok) {
-  // Host missing or too slow — do not invent a craft
+  // Host missing, slow, or schema mismatch — do not invent a craft
   return;
 }
+
+registry.clearRecipes();
+registry.addRecipe({
+  id: "mymod:crush_cobble",
+  stations: ["mymod:crusher"],
+  inputs: ["minecraft:cobblestone"],
+  outputs: ["minecraft:gravel"],
+});
+await registry.register({ source: "mymod" });
 
 const yields = await registry.result({
   station: "minecraft:furnace",
@@ -31,14 +40,13 @@ const ids = await registry.match({
 const stickRecipes = await registry.list({
   output: "minecraft:stick",
 });
-// e.g. [{ id: "minecraft:stick", type: "shaped", stations: ["minecraft:crafting_table"] }, …]
 ```
 
 ## Rules of thumb
 
 - Always call `waitReady()` before other methods (or handle `undefined` / empty failures).
-- A **station** is a **block id** (`minecraft:furnace`, `minecraft:crafting_table`, `mymod:crusher`).
-- Vanilla recipes are already in the host. You only register your own — `register` takes an **array** of recipes in one call.
-- If the host is down, fail closed. Do not guess outputs.
+- A **station** is a **block id**.
+- Vanilla recipes are already in the host. Queue yours with `addRecipe`, then one `register({ source })`.
+- If the host is down or outdated, fail closed.
 
-Next: [API reference](API-Reference) · [Asking the catalog](Asking-the-Catalog)
+Next: [API reference](API-Reference) · [Registering recipes](Registering-Recipes) · [Asking the catalog](Asking-the-Catalog)

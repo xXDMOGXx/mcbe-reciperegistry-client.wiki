@@ -2,48 +2,33 @@
 
 Vanilla recipes are already on the host. Register only **your** recipes.
 
-## Recipe document
+Each world load after `waitReady`:
 
-Minimum fields:
+1. `clearRecipes()` when you rebuild the pending list.
+2. `addRecipe(…)` for every recipe you own.
+3. **One** `register({ source })`.
 
-- `id` — unique string (`mymod:crush_cobble`)
-- `stations` — block ids this recipe runs on
-- `inputs` — bag (and/or shaped fields below)
-- `outputs` — products
-
-Optional: `type`, `pattern`, `key`, `leftover`, `priority`, `duration`, `energy`, `extra`, …
-
-Example shapeless:
+`addRecipe` only queues. `register` fingerprints that set and pings the host. On match, no recipe payload is sent. On miss, the client automatically sends the full list; the host **replaces** that source and stores the fingerprint.
 
 ```ts
-await registry.register([
-  {
-    id: "mymod:crush_cobble",
-    stations: ["mymod:crusher"],
-    inputs: ["minecraft:cobblestone"],
-    outputs: ["minecraft:gravel"],
-  },
-]);
+registry.clearRecipes();
+registry.addRecipe({
+  id: "mymod:crush_cobble",
+  stations: ["mymod:crusher"],
+  inputs: ["minecraft:cobblestone"],
+  outputs: ["minecraft:gravel"],
+});
+await registry.register({ source: "mymod" });
 ```
 
-## Persist across reloads (`source` + `rev`)
+| Field | Meaning |
+|-------|---------|
+| `source` | Stable pack id (`^[a-z][a-z0-9_]{0,62}$`). Call `register({ source })` every world load. |
+| omit `source` | Session-only; always sends the full list; gone on reload. |
 
-```ts
-const source = "mymod"; // usually your pack namespace
-const rev = 1000;       // bump when your recipe set changes
+Open fields (`extra` and unknown top-level keys) round-trip through the wire `extensions` JSON string — you still write normal recipe objects on the client.
 
-const same = await registry.sync(source, rev);
-if (same === true) {
-  // Host already has this set
-} else if (same === false) {
-  await registry.register(recipes, { source, rev });
-} else {
-  // Timed out
-}
-```
-
-- `source` must be a valid id-style string (same rules as pack namespaces).
-- After `ready`, call `sync` or `register` within about a minute or the host may drop that source’s persisted data.
+There is **no** public `sync` or hand-maintained `rev`. Schema-2 JSON-in-String IPC is unsupported.
 
 ## unregister
 
